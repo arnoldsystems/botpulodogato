@@ -1,0 +1,64 @@
+ScreenManager:
+    MainScreen:
+
+<MainScreen>
+    name: 'main'
+    num_perguntas: num_perguntas
+    output_text: output_text
+
+    FloatLayout:
+        canvas.before:
+            Rectangle:
+                source: 'resources/absoluta_fundo.png'
+                size: self.size
+                pos: self.pos
+        
+        GridLayout:
+            cols: 1
+            padding: [30, 150, 50, 0]
+            spacing: 10
+                
+            Label:
+                text: 'Nº de mensagens:'
+                size_hint: None, None
+                size: 270, 30
+                font_size: '22sp'
+                font_name: 'fonts/vipnagorgialla.otf'
+                valign: 'top'
+                pos_hint: {'top': 1}
+                color: '#225d72'
+                
+            TextInput:
+                id: num_perguntas
+                multiline: False
+                size_hint: None, None
+                halign: 'left'
+                valign: 'top'
+                input_filter: 'int'
+                width: 300
+                height: 30
+            
+        BoxLayout:
+            orientation: 'vertical'
+            padding: [30, 20, 20, 100]
+            spacing: 20
+            
+            TextInput:
+                id: output_text
+                multiline: True
+                readonly: True
+                size_hint: 1, None
+                height: 150
+            
+            Button:
+                text: 'INICIAR'
+                size_hint: (None, None)
+                size: (250, 50)
+                allow_stretch: True
+                keep_ratio: False
+                color: '#ffffff'
+                background_normal: ''
+                font_name: 'fonts/vipnagorgialla.otf'
+                background_color: '#225d72'
+                pos_hint: {'center_x': 0.5}
+                on_press: root.start_process()
